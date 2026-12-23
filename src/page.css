@@ -1,0 +1,149 @@
+/* Colours match PALETTE in app.py, so window and page read as one surface. */
+:root, [data-theme="light"] {
+  --page: #ffffff; --text: #24282c; --strong: #111417; --muted: #6a7178;
+  --line: #e4e7e9; --wash: #f5f6f7; --accent: #1f7a55; --mark: #cfeadd;
+  --note: #2b6cb0; --tip: #1f7a55; --important: #7a4fc0; --warning: #9a6400; --caution: #c0392f;
+  --kw: #8a3fb0; --str: #2c7a3f; --num: #b0510f; --fn: #1f62b0; --com: #7b838a; --typ: #0f7482;
+  color-scheme: light;
+}
+@media screen { /* printing always uses the light colours */
+[data-theme="dark"] {
+  --page: #1e2022; --text: #d3d7da; --strong: #f2f4f5; --muted: #959ca3;
+  --line: #34383b; --wash: #27292c; --accent: #7cc8a4; --mark: #2f5a47;
+  --note: #7db4ee; --tip: #7cc8a4; --important: #b99af0; --warning: #e0b05c; --caution: #f08a80;
+  --kw: #c79bea; --str: #94cf9c; --num: #e8a878; --fn: #86b8f2; --com: #858d94; --typ: #7fcad4;
+  color-scheme: dark;
+}
+}
+
+* { box-sizing: border-box; }
+html { background: var(--page); scroll-padding-top: 20px; }
+body {
+  margin: 0; color: var(--text); background: var(--page);
+  font: 16px/1.68 Inter, system-ui, sans-serif;
+  overflow-wrap: break-word;
+}
+main { max-width: 47rem; margin: 0 auto; padding: 28px 36px 96px; }
+main > :first-child { margin-top: 0; }
+::selection { background: var(--mark); }
+
+h1, h2, h3, h4, h5, h6 { color: var(--strong); line-height: 1.28; font-weight: 650; text-wrap: balance; }
+h1 { font-size: 2rem; letter-spacing: -0.022em; margin: 2.2em 0 0.7em; }
+h2 { font-size: 1.45rem; letter-spacing: -0.015em; margin: 2.1em 0 0.6em; }
+h3 { font-size: 1.16rem; letter-spacing: -0.008em; margin: 1.8em 0 0.5em; }
+h4, h5, h6 { font-size: 1rem; margin: 1.6em 0 0.4em; }
+h5, h6 { color: var(--muted); }
+h1 + h2, h2 + h3, h3 + h4 { margin-top: 0.9em; }
+
+p, ul, ol, dl, blockquote, .code, .table, div.math { margin: 0 0 1.1em; }
+strong { color: var(--strong); font-weight: 650; }
+a { color: var(--accent); text-decoration: underline; text-decoration-thickness: 1px;
+    text-decoration-color: color-mix(in srgb, currentColor 40%, transparent); text-underline-offset: 3px; }
+a:hover { text-decoration-color: currentColor; }
+a:focus-visible, summary:focus-visible, button:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; border-radius: 3px; }
+hr { border: 0; height: 1px; background: var(--line); margin: 2.4em 0; }
+img, video { max-width: 100%; height: auto; border-radius: 6px; }
+
+ul, ol { padding-left: 1.55em; }
+li { margin: 0.3em 0; }
+li > ul, li > ol { margin: 0.3em 0; }
+li > p { margin-bottom: 0.6em; }
+li::marker { color: var(--muted); }
+li.task { list-style: none; position: relative; }
+li.task input {
+  appearance: none; position: absolute; left: -1.55em; top: 0.36em; margin: 0;
+  width: 1em; height: 1em; border: 1.5px solid var(--muted); border-radius: 4px;
+}
+li.task > p { position: static; }
+li.task input:checked { background: var(--accent); border-color: var(--accent); }
+li.task input:checked::after {
+  content: ""; position: absolute; left: 0.24em; top: 0.03em; width: 0.26em; height: 0.52em;
+  border: solid var(--page); border-width: 0 2px 2px 0; transform: rotate(42deg);
+}
+
+blockquote { padding: 0.1em 0 0.1em 1.1em; border-left: 3px solid var(--line); color: var(--muted); }
+blockquote > :last-child { margin-bottom: 0; }
+.alert { --tone: var(--note); color: var(--text); border: 0; border-radius: 8px; padding: 0.85em 1.1em;
+         background: color-mix(in srgb, var(--tone) 9%, var(--page)); }
+.alert.tip { --tone: var(--tip); }
+.alert.important { --tone: var(--important); }
+.alert.warning { --tone: var(--warning); }
+.alert.caution { --tone: var(--caution); }
+.alert-title { color: var(--tone); font-weight: 650; margin-bottom: 0.25em; }
+
+code, kbd, pre { font-family: "JetBrains Mono", "DejaVu Sans Mono", monospace; font-variant-ligatures: none; }
+code { font-size: 0.86em; background: var(--wash); padding: 0.16em 0.38em; border-radius: 5px; }
+a code { color: inherit; }
+kbd { font-size: 0.8em; padding: 0.15em 0.45em; border: 1px solid var(--line); border-bottom-width: 2px; border-radius: 5px; }
+.code { position: relative; }
+pre { margin: 0; padding: 14px 18px; background: var(--wash); border-radius: 8px; overflow-x: auto; line-height: 1.58; font-size: 0.86rem; tab-size: 4; }
+pre code { font-size: 1em; padding: 0; background: none; border-radius: 0; }
+.copy {
+  position: absolute; top: 7px; right: 7px; padding: 3px 10px; cursor: pointer;
+  font: 500 12px/1.5 Inter, system-ui, sans-serif; color: var(--muted);
+  background: var(--page); border: 1px solid var(--line); border-radius: 6px; opacity: 0;
+}
+.code:hover .copy, .copy:focus-visible, .copy.done { opacity: 1; }
+.copy:hover { color: var(--strong); }
+.copy.done { color: var(--accent); }
+
+/* Diagrams keep their natural size, may grow past the text column up to the window, then scroll. */
+.pending pre, .pending .copy { visibility: hidden; }
+.diagram { --fit: min(var(--w), 100%); width: var(--fit); margin: 1.6em 0 1.8em calc((100% - var(--fit)) / 2); padding-bottom: 10px; overflow: auto hidden; }
+main > .diagram { --fit: min(var(--w), 100vw - 72px); }
+.diagram svg { display: block; width: 100%; min-width: calc(var(--w) * 0.5); height: auto; overflow: visible; }
+.diagram.shrunk { cursor: zoom-in; }
+.diagram.full { cursor: zoom-out; }
+.diagram.full svg { width: var(--w); }
+.diagram text.actor-man { transform: translateY(8px); }
+.diagram .grid .tick line { stroke: var(--line); }
+.diagram marker circle[fill="white"] { fill: var(--page); }
+.diagram .labelBkg { background: var(--page) !important; }
+.diagram .node rect.label-container { rx: 6px; ry: 6px; }
+.diagram > div { display: none; }
+.diagram > :only-child,
+:root[data-theme="light"] .diagram > [data-theme="light"],
+:root[data-theme="dark"] .diagram > [data-theme="dark"] { display: block; }
+.diagram-note { font-size: 0.88em; color: var(--muted); margin-bottom: 0.5em; }
+
+.table { overflow-x: auto; }
+table { border-collapse: collapse; min-width: 100%; font-size: 0.93em; line-height: 1.5; font-variant-numeric: tabular-nums; }
+th, td { padding: 0.55em 1.1em 0.55em 0; text-align: left; vertical-align: top; border-bottom: 1px solid var(--line); }
+th:last-child, td:last-child { padding-right: 0; }
+th { color: var(--strong); font-weight: 650; border-bottom-color: var(--muted); }
+
+details { margin: 0 0 1.1em; }
+summary { cursor: pointer; }
+.meta { font-size: 0.88em; color: var(--muted); margin-bottom: 1.8em; }
+.meta + * { margin-top: 0; }
+.meta dl { display: grid; grid-template-columns: max-content 1fr; gap: 0.35em 1.4em; margin: 0.8em 0 0; }
+.meta dt { color: var(--muted); }
+.meta dd { margin: 0; color: var(--text); white-space: pre-wrap; min-width: 0; }
+
+.math { white-space: pre-wrap; }
+.math[data-display] { display: block; overflow-x: auto; overflow-y: hidden; padding: 2px 0; }
+.katex { font-size: 1.12em; }
+
+.notice { min-height: 60vh; display: grid; place-content: center; text-align: center; color: var(--muted); }
+.notice h1 { font-size: 1.25rem; letter-spacing: -0.01em; margin: 0 0 0.4em; }
+
+.code .k, .code .kd, .code .kn, .code .kr, .code .kc, .code .kp, .code .ow, .code .nt { color: var(--kw); }
+.code .s, .code .s1, .code .s2, .code .sa, .code .sb, .code .sc, .code .sd, .code .se, .code .sh, .code .si, .code .sx, .code .sr, .code .ss, .code .dl { color: var(--str); }
+.code .m, .code .mi, .code .mf, .code .mh, .code .mo, .code .mb, .code .il, .code .l { color: var(--num); }
+.code .nf, .code .fm, .code .nd, .code .na { color: var(--fn); }
+.code .kt, .code .nc, .code .nn, .code .nb, .code .bp, .code .ne { color: var(--typ); }
+.code .c, .code .c1, .code .cm, .code .cp, .code .cpf, .code .cs, .code .ch, .code .go { color: var(--com); }
+.code .gd { color: var(--caution); } .code .gi { color: var(--tip); } .code .gh, .code .gu { color: var(--note); }
+
+@media (max-width: 560px) { main { padding: 20px 20px 72px; } }
+@media print {
+  main { max-width: none; padding: 0; }
+  .copy, .meta:not([open]) { display: none; }
+  pre { white-space: pre-wrap; }
+  .diagram { --fit: min(var(--w), 100%) !important; break-inside: avoid; }
+  .diagram svg { min-width: 0; width: 100% !important; }
+  :root .diagram > [data-theme="light"] { display: block !important; }
+  :root .diagram > [data-theme="dark"] { display: none !important; }
+  pre, .alert, tr, img { break-inside: avoid; }
+  h1, h2, h3, h4 { break-after: avoid; }
+}
